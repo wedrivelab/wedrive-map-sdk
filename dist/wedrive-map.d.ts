@@ -252,6 +252,8 @@ export interface Navigation {
 export type DirectionsPoint = Coord | { name: string; lon: number; lat: number };
 export interface Directions {
   readonly isOpen: boolean; readonly navigating: boolean;
+  /** true면 받은 출발 · 경유 · 도착만 보인다 — 칸 검색 · 뒤집기 · 경유지 추가 · 빼기 · 경로 기준 칩이 없다. 다음에 열 때부터 적용 */
+  fixed: boolean;
   close(): this; toggle(): this; addVia(pt: { name: string; lon: number; lat: number }): this;
 }
 
